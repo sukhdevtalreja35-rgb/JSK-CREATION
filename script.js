@@ -309,6 +309,22 @@ window.firebaseReady = (async function () {
           savedImagesCache[it.id] = JSON.stringify([]);
           return;
         }
+        /* FAST PATH: only the small thumbnail (one small document per item)
+           is loaded now, so the list appears at once. The full-size photos
+           are loaded later, only when the item is opened for editing
+           (see openItemModal). Until then the item is "lazy": it has no
+           images array, and saveItems() leaves its photo documents alone. */
+        var thumbs = await storeGet(thumbKey(it.id), null);
+        var thumbList = Array.isArray(thumbs) ? thumbs.filter(Boolean) : [];
+        if (thumbList.length) {
+          it.images = [];
+          it.img = thumbList[0];
+          it.thumbOnly = true;
+          it.photosLazy = true;
+          savedImagesCache[it.id] = JSON.stringify([]);
+          return;
+        }
+        /* no thumbnail saved for this item (rare): load its photos as before */
         var imgs = await loadPhotoSet(it.id);
         if (Array.isArray(imgs) && imgs.length) {
           it.images = imgs;
@@ -320,14 +336,6 @@ window.firebaseReady = (async function () {
           it.img = "";
           it.thumbOnly = false;
           savedImagesCache[it.id] = JSON.stringify([]);
-          /* full photos not found: show the small saved thumbnail instead,
-             so the list still has pictures. It is only for display, it is
-             never written back as the item's photos. */
-          var thumbs = await storeGet(thumbKey(it.id), null);
-          if (Array.isArray(thumbs) && thumbs.filter(Boolean).length) {
-            it.img = thumbs[0];
-            it.thumbOnly = true;
-          }
         }
       }),
     );
@@ -1516,6 +1524,9 @@ window.firebaseReady = (async function () {
          screen, so a save never marks a photographed item as photo-less */
       copy.hasPhoto =
         (it.images || []).filter(Boolean).length > 0 || it.thumbOnly === true;
+      /* display-only flags, never stored */
+      delete copy.photosLazy;
+      delete copy.thumbOnly;
       return copy;
     });
     var res = await storeSet("items", stripped);
@@ -2681,6 +2692,23 @@ window.firebaseReady = (async function () {
      to do it properly. It returns to wherever it was opened from — the
      Inventory list, or the invoice that is being made. */
   function openItemModal(item) {
+    /* an item whose full photos were not loaded yet (fast list load):
+       fetch them first, so editing can never drop them */
+    if (item && item.photosLazy) {
+      loadPhotoSet(item.id).then(function (imgs) {
+        var live = state.items.find(function (i) {
+          return i.id === item.id;
+        }) || item;
+        imgs = Array.isArray(imgs) ? imgs.filter(Boolean) : [];
+        live.images = imgs;
+        live.img = imgs[0] || live.img || "";
+        live.thumbOnly = false;
+        live.photosLazy = false;
+        savedImagesCache[live.id] = JSON.stringify(imgs);
+        openItemModal(live);
+      });
+      return;
+    }
     state.itemForm = {
       returnView: state.view === "item-form" ? "items" : state.view,
       payload: item
