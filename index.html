@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="JSK Creation: jewellery making raw materials, Pakistan. Nationwide shipping.">
+<meta name="theme-color" content="#4A0D17">
+<title>JSK Creation: Jewellery Making Raw Materials</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<style>
+:root{--maroon:#4A0D17;--maroon2:#6E1423;--gold:#B8842E;--cream:#FBF6EC;--card:#fff;--ink:#2a1d18;--soft:#7a6a5e;--line:#eadfcc;--radius:12px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--maroon);margin:0}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.bar{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font:700 22px Georgia,serif;color:var(--maroon);text-decoration:none;margin-right:auto}
+.search{flex:1 1 220px;max-width:340px;padding:9px 12px;border:1px solid var(--line);border-radius:999px;font:inherit;background:var(--cream)}
+.cartbtn{background:var(--maroon);color:#fff;border:0;border-radius:999px;padding:9px 16px;font:inherit;cursor:pointer;text-decoration:none}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:thin}
+.cat{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer;color:var(--maroon)}
+.cat.on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin:8px 0 14px;gap:10px;flex-wrap:wrap}
+.toolbar select{padding:7px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.ph{aspect-ratio:1/1;background:linear-gradient(135deg,#f3e6c9,#e7c878);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .mono{font:700 28px Georgia,serif;color:var(--maroon);opacity:.55}
+.tag{position:absolute;left:8px;top:8px;background:var(--maroon);color:#fff;font-size:11px;padding:3px 8px;border-radius:999px}
+.body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.name{font:600 15px Georgia,serif;color:var(--maroon)}
+.price{font-weight:600}
+.muted{color:var(--soft);font-size:13px}
+.more{display:flex;justify-content:center;margin:18px 0}
+.btn{background:var(--maroon);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:inherit;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--maroon);border:1px solid var(--maroon)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.empty{text-align:center;color:var(--soft);padding:40px 0}
+.pdp{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:760px){.pdp{grid-template-columns:1fr 1fr}}
+.gallery .main{aspect-ratio:1/1;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.gallery .main img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs{display:flex;gap:8px;margin-top:8px;overflow-x:auto}
+.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer}
+.thumbs img.on{border-color:var(--maroon)}
+.opt{margin:14px 0}
+.opt label{display:block;font-weight:600;margin-bottom:6px;color:var(--maroon)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer;font:inherit}
+.chip.on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.chip:disabled{opacity:.4;text-decoration:line-through}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=number]{width:80px;padding:9px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.line{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:0}
+.line .ph{width:64px;height:64px;flex:0 0 64px;aspect-ratio:auto;border-radius:8px}
+.line .info{flex:1}
+.total{font:700 18px Georgia,serif;color:var(--maroon);display:flex;justify-content:space-between;margin:14px 0}
+form .f{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+form input,form textarea{padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.notice{background:#fbeecb;color:#6b4a10;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.err{color:#8A2A1F;font-size:14px;min-height:18px}
+.hero{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:14px}
+.hero img{width:100%;border-radius:var(--radius);display:block;object-fit:cover;max-height:320px}
+.promos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.promos img{width:100%;border-radius:var(--radius);display:block;aspect-ratio:3/2;object-fit:cover}
+@media(max-width:560px){.promos{grid-template-columns:1fr}}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:30px 16px}
+.back{display:inline-block;margin-bottom:12px;color:var(--maroon);text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#/"><img src="logo-mark.png" alt="JSK Creation" height="40" style="vertical-align:middle"></a>
+    <input class="search" id="search" type="search" placeholder="Search products" aria-label="Search products">
+    <a class="cartbtn" href="#/cart">Cart (<span id="cartCount">0</span>)</a>
+  </div>
+</header>
+<main id="app"><p class="empty">Loading products...</p></main>
+<footer>JSK Creation · Jewellery making raw materials · Nationwide shipping</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
